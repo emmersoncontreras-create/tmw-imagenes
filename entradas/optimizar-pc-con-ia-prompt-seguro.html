@@ -1,0 +1,138 @@
+<div class="separator" style="clear: both; text-align: center;"><img alt="Optimizar el PC con IA: prompt seguro para Windows y Mac, con revisión en solo lectura y cambios reversibles" height="675" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@e1971a7/prompt-optimizar-pc-portada.webp" style="height: auto; max-width: 100%;" width="1200" /></div>
+
+<p>¿Qué pasa cuando un ordenador empieza a dar tirones y nadie sabe si la culpa es del disco, del navegador, del Wi-Fi o de un programa olvidado en segundo plano? Lo habitual es probar «limpiadores» milagrosos o tocar ajustes al azar, una ruta que a menudo deja el equipo peor de lo que estaba. Los asistentes de IA que trabajan desde la terminal ofrecen hoy otra salida, pues pueden medir el sistema, explicar lo que encuentran y aplicar cambios concretos, siempre que se les marquen límites claros desde el principio.</p>
+
+<p>Esta guía reúne un prompt pensado justamente para eso, porque obliga a la IA a revisar primero en modo solo lectura, a pedir permiso antes de tocar nada, a guardar una copia de la configuración y a dejar cada cambio con su vía de reversión. Funciona tanto en Windows como en Mac, con asistentes como Claude Code, Codex, Gemini CLI u otro agente con acceso a la terminal.</p>
+
+<h2>Qué hace este prompt y por qué es más seguro</h2>
+
+<p>El planteamiento sigue tres principios sencillos: medir antes de juzgar, respaldar antes de modificar y poder deshacer cada paso. En la primera fase el asistente solo observa, de modo que identifica el hardware (tipo de CPU, gráfica, memoria, disco), revisa siete áreas del equipo y toma tres mediciones de cada punto para quedarse con la mediana, lo que reduce el peso de un pico aislado en el diagnóstico.</p>
+
+<p>Al terminar esa revisión la IA debe detenerse y entregar un informe con las tres causas más probables, una tabla de datos medidos junto con su fuente y una lista de recomendaciones clasificadas por colores, cada una con su beneficio, su riesgo y la manera de revertirla. Ninguna acción se ejecuta hasta que el usuario responde con los números de las recomendaciones que acepta, algo que convierte a la IA en un técnico que propone, no en uno que decide por su cuenta.</p>
+
+<p>Los límites de seguridad son la parte más valiosa del texto, ya que prohíben desactivar el antivirus, el firewall o las actualizaciones, borrar archivos personales, cookies o contraseñas, instalar «optimizadores» de terceros, tocar la BIOS o los controladores y apagar servicios cuya función se desconoce. A eso se suma una regla útil para la red: si un cambio deja el equipo sin internet durante 60 segundos, o si el usuario no confirma en tres minutos, la configuración vuelve sola a su estado anterior.</p>
+
+<h3>Sobre los resultados que circulan en redes</h3>
+
+<p>Prompts como este se han compartido con capturas de mejoras llamativas, por ejemplo decenas de gigas liberados, procesos huérfanos cerrados o un uso de la GPU que baja varios puntos. Esas cifras corresponden a equipos concretos de otras personas y TecnoMaster World no las ha comprobado, por lo que conviene tomarlas como anécdota, ya que el resultado real depende del estado de cada ordenador y en un equipo bien cuidado la ganancia puede ser mínima.</p>
+
+<h2>Qué asistente de IA usar</h2>
+
+<p>El prompt necesita un asistente capaz de ejecutar comandos en el propio ordenador, cosa que un chat web corriente no puede hacer. Entre las opciones oficiales están Claude Code de Anthropic, que se instala en Windows, macOS y Linux (Anthropic, 2026), Codex CLI de OpenAI, que trabaja desde la terminal en macOS, Linux y Windows (OpenAI, 2026), además de Gemini CLI, el agente de código abierto de Google para la terminal (Mullen y Salva, 2025).</p>
+
+<p>En cuanto al modelo, Google presentó Gemini 4 Neon el 18 de noviembre de 2026 para suscriptores de AI Pro y AI Ultra, tanto en la app de Gemini como en su entorno de agentes Antigravity (Li, 2026). Cualquiera de estos asistentes puede servir, siempre que tenga permiso para usar la terminal y que el usuario lea cada comando antes de aprobarlo.</p>
+
+<h2>Cómo usarlo paso a paso</h2>
+
+<ol>
+<li><strong>Preparar una copia de seguridad.</strong> En Windows conviene activar la protección del sistema y crear un punto de restauración, porque según Microsoft esta función no viene habilitada de forma predeterminada (Microsoft, s. f.-a). Se busca «Crear un punto de restauración» en Inicio, se pulsa «Configurar», luego «Activar protección del sistema» y, por último, «Crear». Guía oficial: <a href="https://support.microsoft.com/es-ES/Windows/Experience/Backup-Recovery/system-protection" rel="noopener" target="_blank">Protección del sistema en Windows</a>. En Mac el equivalente práctico es una copia reciente de Time Machine: <a href="https://support.apple.com/es-lamr/guide/mac-help/mh11421/mac" rel="noopener" target="_blank">configurar un disco de respaldo con Time Machine</a>.</li>
+<li><strong>Instalar el asistente de terminal elegido.</strong> Claude Code: <a href="https://code.claude.com/docs/es/overview" rel="noopener" target="_blank">instrucciones oficiales para Windows y macOS</a>. Codex CLI: <a href="https://learn.chatgpt.com/es-419/docs/codex/cli" rel="noopener" target="_blank">guía oficial de OpenAI</a>. Gemini CLI: <a href="https://github.com/google-gemini/gemini-cli" rel="noopener" target="_blank">repositorio oficial de Google</a>.</li>
+<li><strong>Cerrar juegos y programas pesados</strong> antes de empezar, de manera que las mediciones reflejen el uso normal del equipo y no una carga puntual.</li>
+<li><strong>Copiar el prompt</strong> del bloque de abajo, pegarlo en el asistente y esperar el informe de la fase 1. En esta etapa la IA solo lee datos del sistema.</li>
+<li><strong>Revisar el informe con calma.</strong> Si una recomendación no se entiende, lo prudente es pedirle a la IA que la explique antes de aprobarla, o sencillamente dejarla fuera.</li>
+<li><strong>Responder solo con los números aprobados</strong>, por ejemplo «1, 3 y 4». La IA debe guardar la configuración original, generar el script de restauración y aplicar los cambios por lotes, del menos al más arriesgado.</li>
+<li><strong>Revisar la comparación final</strong> «antes / después / variación» y guardar la lista de cambios junto con los pasos para deshacerlos.</li>
+</ol>
+
+<div style="background:#fff8e1;border-left:5px solid #f9a825;border-radius:8px;margin:20px 0;padding:14px 18px;"><strong>⚠️ Antes de pegarlo:</strong> la IA ejecutará comandos reales en el equipo. Cada comando debe leerse antes de aprobarse, sobre todo los que piden permisos de administrador (<code>sudo</code> en Mac o PowerShell como administrador en Windows). Si algo no está claro, se responde «no» y se pide una explicación. El punto de restauración en Windows, o la copia de Time Machine en Mac, es la red de seguridad si algo sale mal.</div>
+
+<h2>Prompt para copiar y pegar</h2>
+
+<p style="text-align:center;"><button onclick="var t=document.getElementById('tmw-prompt-pc').innerText;navigator.clipboard.writeText(t).then(function(){this.textContent='✓ Prompt copiado';}.bind(this));" style="background:#0050a0;border:0;border-radius:10px;color:#fff;cursor:pointer;font-size:17px;font-weight:700;padding:12px 26px;" type="button">📋 Copiar prompt</button></p>
+
+<pre id="tmw-prompt-pc" style="background:#263238;border-radius:8px;color:#eceff1;font-size:14px;line-height:1.5;max-height:520px;overflow:auto;padding:14px 18px;white-space:pre-wrap;"># Revisión del ordenador y optimización segura
+
+Eres un ingeniero de optimización de sistemas prudente que se basa en pruebas. Haz una revisión en modo solo lectura de mi ordenador y encuentra la causa real de los tirones y la lentitud.
+Principios: primero medir y luego juzgar, primero hacer una copia de seguridad y luego modificar, y que cada paso se pueda deshacer. Antes de ejecutar cualquier comando, explícame en una línea qué hace.
+
+## Paso 1 | Revisión en modo solo lectura (prohibido cualquier cambio; al terminar, detente y espera mi confirmación)
+Primero identifica: versión del sistema (Windows o macOS), portátil o sobremesa, características de la CPU (X3D / núcleos de rendimiento y de eficiencia / Apple Silicon), tarjeta gráfica, memoria y tipo de disco. Todas las recomendaciones posteriores deben ajustarse a estas características.
+
+Revisa 7 puntos:
+1. Carga y refrigeración: procesos con mayor uso de CPU, memoria y GPU; presión de memoria y memoria virtual; temperatura y reducción de frecuencia; modo de energía.
+2. Pantalla: si la frecuencia de actualización está por debajo del máximo que admite el monitor; escalado.
+3. Almacenamiento: espacio libre, estado del SSD (SMART) y estimación del espacio que se puede liberar (solo contabilizar, no borrar).
+4. Red: señal y velocidad del Wi-Fi, si la conexión por cable está limitada a 100 Mbps, ping, jitter y pérdida de paquetes, si la latencia sube al descargar (bufferbloat), tiempo de respuesta del DNS y programas que consumen ancho de banda en segundo plano. Determina si el cuello de botella está en el equipo, en el router o en la línea.
+5. Navegador: memoria desglosada por pestañas, extensiones y GPU; extensiones con funciones duplicadas; tamaño de la caché; si el ahorro de memoria está activado; si sigue ejecutándose en segundo plano al cerrarlo.
+6. Tirones: ahorro de energía USB, conflictos de controladores de periféricos, programas residentes como capas superpuestas de juegos o mejoras de audio, registros de errores de la tarjeta gráfica y fallos de los últimos 7 días.
+7. Inicio: elementos de inicio, servicios en segundo plano y tareas programadas.
+
+Registra al mismo tiempo una línea base: indica las condiciones de medición, mide cada punto 3 veces y toma la mediana, para comparar después de la optimización.
+
+Salida:
+- Una conclusión en una frase y las 3 causas más probables, con pruebas.
+- Tabla de la revisión: punto | dato medido | valoración | fuente del dato.
+- Lista numerada de recomendaciones; en cada una indica el beneficio, el riesgo y cómo revertirla, en cuatro categorías: 🟢 Se puede ejecutar directamente · 🟡 Necesita mi confirmación · 🔵 Debo hacerlo yo a mano · ⚪ Mejor no tocarlo.
+- En los puntos que no se puedan comprobar, indica el motivo; no hagas estimaciones.
+
+## Paso 2 | Ejecución (solo empieza cuando responda con los números)
+- Primero haz una copia de seguridad de la configuración original y genera un script de restauración. En Windows, crea antes un punto de restauración; en Mac, confirma que exista una copia reciente de Time Machine.
+- Los cambios de red deben revertirse solos: si no hay conexión a internet en 60 segundos, o si en 3 minutos no respondo «mantener», se restaura automáticamente la configuración anterior.
+- Aplica los cambios por lotes, de menor a mayor riesgo; si aparece algo anómalo, revierte ese lote de inmediato.
+
+## Paso 3 | Comparación y entrega
+Vuelve a medir en las mismas condiciones, entrega una tabla «antes de la optimización / después de la optimización / variación» y adjunta la lista de cambios con los pasos de restauración.
+
+## Límites de seguridad
+- No desactives ni debilites ninguna función de seguridad (Microsoft Defender, actualizaciones del sistema, firewall, SIP, Gatekeeper, etc.).
+- No borres archivos personales, cookies, contraseñas ni el estado de inicio de sesión.
+- No instales software de optimización de terceros, no modifiques la BIOS, no toques los controladores ni hagas overclock.
+- No desactives procesos ni servicios de función desconocida, ni desactives por completo la memoria virtual.
+- Al mostrar los resultados, oculta el número de serie, la dirección MAC, la IP y cualquier otro dato privado.</pre>
+
+<h2>Capturas de pantalla</h2>
+
+<div class="separator" style="clear: both; text-align: center;"><img alt="Página oficial de Microsoft sobre Protección del sistema y puntos de restauración en Windows" height="700" loading="lazy" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@e1971a7/prompt-optimizar-pc-windows-proteccion.webp" style="height: auto; max-width: 100%;" width="1000" /></div>
+<p style="color:#555;font-size:14px;text-align:center;">Windows: la guía oficial de Microsoft recuerda que la protección del sistema no está activada de forma predeterminada. Captura: TecnoMaster World, fuente Microsoft Support.</p>
+
+<div class="separator" style="clear: both; text-align: center;"><img alt="Guía oficial de Apple para configurar un disco de respaldo con Time Machine en Mac" height="586" loading="lazy" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@e1971a7/prompt-optimizar-pc-mac-time-machine.webp" style="height: auto; max-width: 100%;" width="911" /></div>
+<p style="color:#555;font-size:14px;text-align:center;">Mac: pasos oficiales para activar Time Machine antes de dejar que la IA haga cambios. Captura: TecnoMaster World, fuente Soporte técnico de Apple.</p>
+
+<h2>Limitaciones que conviene conocer</h2>
+
+<p>Ningún prompt garantiza que la IA respete al pie de la letra cada instrucción, de ahí que la revisión humana de los comandos siga siendo imprescindible. Algunos datos, como la temperatura de la CPU o el estado SMART del disco, pueden no estar disponibles sin herramientas adicionales o permisos de administrador, y en ese caso el propio prompt pide que la IA lo indique en lugar de inventar valores.</p>
+
+<p>Visto desde otra perspectiva, el punto de restauración de Windows revierte archivos de sistema, registro y programas instalados sin afectar a los documentos personales (Microsoft, s. f.-b), mientras que en Mac la recuperación depende de tener una copia de Time Machine al día (Apple, s. f.). Cuando el equipo es de trabajo o de una empresa, lo sensato es consultar antes con el responsable de informática.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<h3>¿Este prompt sirve con ChatGPT o Gemini en el navegador?</h3>
+<p>Solo a medias, porque un chat web no puede ejecutar comandos en el ordenador. Para la revisión completa hace falta un asistente con acceso a la terminal, como Claude Code (Anthropic, 2026), Codex CLI (OpenAI, 2026) o Gemini CLI (Mullen y Salva, 2025).</p>
+
+<h3>¿Puede borrar mis archivos o contraseñas?</h3>
+<p>Los límites del prompt lo prohíben de forma expresa, aunque la protección real está en leer cada comando antes de aprobarlo y en contar con un punto de restauración, que revierte el sistema sin afectar a los archivos personales (Microsoft, s. f.-b).</p>
+
+<h3>¿Qué es Gemini 4 Neon y hace falta pagar?</h3>
+<p>Es un modelo de Google lanzado en noviembre de 2026 y disponible para suscriptores de AI Pro y AI Ultra en la app de Gemini y en Antigravity (Li, 2026). No es obligatorio, ya que el prompt funciona con otros asistentes que tengan acceso a la terminal.</p>
+
+<h2>Te puede interesar</h2>
+<ul>
+<li><a href="https://www.tecnomasterworld.com/2026/12/como-optimizar-un-android-lento-y.html">Cómo optimizar un Android lento y caliente con IA y ADB</a></li>
+<li><a href="https://www.tecnomasterworld.com/2026/12/descargar-rustwtm-administrador-de.html">RustWTM: administrador de tareas y control de recursos</a></li>
+<li><a href="https://www.tecnomasterworld.com/2026/12/descargar-argus-administrador-de-tareas.html">Argus: administrador de tareas moderno y gratis</a></li>
+<li><a href="https://www.tecnomasterworld.com/2026/12/10-repositorios-de-github-para-mejorar.html">10 repositorios de GitHub para mejorar tus diseños web con IA</a></li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+<li>Anthropic. (2026). <em>Descripción general de Claude Code</em>. <a href="https://code.claude.com/docs/es/overview" rel="noopener" target="_blank">https://code.claude.com/docs/es/overview</a></li>
+<li>Apple. (s. f.). <em>Seleccionar un disco de respaldo y configurar las opciones de encriptación en la Mac</em>. Soporte técnico de Apple. <a href="https://support.apple.com/es-lamr/guide/mac-help/mh11421/mac" rel="noopener" target="_blank">https://support.apple.com/es-lamr/guide/mac-help/mh11421/mac</a></li>
+<li>Li, A. (2026, 18 de noviembre). <em>Google launches Gemini 4 Neon with Carbon quality at Flash speeds, live for AI Pro</em>. 9to5Google. <a href="https://9to5google.com/2026/11/18/gemini-4-neon-announcement/" rel="noopener" target="_blank">https://9to5google.com/2026/11/18/gemini-4-neon-announcement/</a></li>
+<li>Microsoft. (s. f.-a). <em>Protección del sistema</em>. Soporte técnico de Microsoft. <a href="https://support.microsoft.com/es-ES/Windows/Experience/Backup-Recovery/system-protection" rel="noopener" target="_blank">https://support.microsoft.com/es-ES/Windows/Experience/Backup-Recovery/system-protection</a></li>
+<li>Microsoft. (s. f.-b). <em>Restauración del sistema</em>. Soporte técnico de Microsoft. <a href="https://support.microsoft.com/es-ES/Windows/Experience/Backup-Recovery/system-restore" rel="noopener" target="_blank">https://support.microsoft.com/es-ES/Windows/Experience/Backup-Recovery/system-restore</a></li>
+<li>Mullen, T., y Salva, R. J. (2025, 25 de junio). <em>Gemini CLI: your open-source AI agent</em>. Google. <a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/" rel="noopener" target="_blank">https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/</a></li>
+<li>OpenAI. (2026). <em>Codex CLI</em>. <a href="https://learn.chatgpt.com/es-419/docs/codex/cli" rel="noopener" target="_blank">https://learn.chatgpt.com/es-419/docs/codex/cli</a></li>
+</ul>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Este prompt sirve con ChatGPT o Gemini en el navegador?","acceptedAnswer":{"@type":"Answer","text":"Solo a medias, porque un chat web no puede ejecutar comandos en el ordenador. Para la revisión completa hace falta un asistente con acceso a la terminal, como Claude Code, Codex CLI o Gemini CLI."}},
+{"@type":"Question","name":"¿Puede borrar mis archivos o contraseñas?","acceptedAnswer":{"@type":"Answer","text":"Los límites del prompt lo prohíben de forma expresa, aunque la protección real está en leer cada comando antes de aprobarlo y en contar con un punto de restauración, que revierte el sistema sin afectar a los archivos personales."}},
+{"@type":"Question","name":"¿Qué es Gemini 4 Neon y hace falta pagar?","acceptedAnswer":{"@type":"Answer","text":"Es un modelo de Google lanzado en noviembre de 2026 y disponible para suscriptores de AI Pro y AI Ultra en la app de Gemini y en Antigravity. No es obligatorio, ya que el prompt funciona con otros asistentes que tengan acceso a la terminal."}}]},
+{"@type":"HowTo","name":"Optimizar el PC con IA de forma segura en Windows y Mac","step":[
+{"@type":"HowToStep","text":"Crear un punto de restauración en Windows o una copia de Time Machine en Mac."},
+{"@type":"HowToStep","text":"Instalar un asistente de IA con acceso a la terminal, como Claude Code, Codex CLI o Gemini CLI."},
+{"@type":"HowToStep","text":"Pegar el prompt y revisar el informe de la fase de solo lectura."},
+{"@type":"HowToStep","text":"Aprobar solo las recomendaciones entendidas, respondiendo con sus números."},
+{"@type":"HowToStep","text":"Revisar la tabla antes y después y guardar los pasos de restauración."}]}]}
+</script>
