@@ -1,0 +1,152 @@
+<div class="separator" style="text-align:center;margin-bottom:16px;">
+  <img src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@a644c13/telegram-drive-portada.jpg" width="1200" height="675" alt="Telegram Drive, programa gratis y de código abierto que convierte Telegram en un disco en la nube" style="max-width:100%;height:auto;">
+</div>
+
+<p>Quien usa Telegram a diario termina tarde o temprano con un problema conocido: Mensajes guardados se llena de PDF, fotos, instaladores y notas de voz que después resulta imposible encontrar. El chat sirve para guardar algo al vuelo, pero no para ordenarlo. Telegram Drive parte justo de esa situación y le pone encima una interfaz de explorador de archivos, de modo que lo que ya vive en la cuenta se vea y se maneje como si fuera un disco en la nube.</p>
+
+<h2>¿Qué es Telegram Drive?</h2>
+
+<p>Se trata de una aplicación de escritorio y para Android, desarrollada por Cameron Amer y publicada bajo la licencia GPL-3.0, que usa la propia cuenta de Telegram como espacio de almacenamiento. Mensajes guardados funciona como carpeta principal, mientras que los canales que la aplicación crea o selecciona aparecen como carpetas independientes (Amer, 2026).</p>
+
+<p>La conexión se hace directamente con la API MTProto de Telegram, con credenciales que el propio usuario genera. Según la documentación oficial, el proyecto no opera ningún servicio intermedio para retransmitir o guardar archivos, así que las transferencias van del equipo a Telegram y la configuración, las colas y las miniaturas se quedan en el dispositivo (Amer, 2026). Conviene aclarar que es un proyecto independiente, sin relación oficial con Telegram.</p>
+
+<h2>Funciones principales</h2>
+
+<h3>Explorador con vista previa integrada</h3>
+<p>Permite ver imágenes con zoom, leer PDF, escuchar audio y reproducir vídeo en streaming dentro de la misma aplicación. Los archivos ZIP y 7z se pueden explorar y descomprimir sin salir del programa; los RAR y TAR, en cambio, solo se descargan o se abren con otra aplicación. Algunos formatos de vídeo e imágenes HEIC dependen de los códecs del sistema o de FFmpeg (Amer, 2026).</p>
+
+<h3>Sincronización de carpetas en escritorio</h3>
+<p>En Windows, macOS y Linux ofrece Folder Sync, una sincronización bidireccional entre una carpeta local y un canal de Telegram. Viene desactivada por defecto y, cuando detecta cambios en ambos lados, pregunta qué versión conservar en lugar de sobrescribir. Además incluye una protección que frena la operación si un cambio va a borrar más de la mitad de los archivos de golpe (Amer, 2026).</p>
+
+<h3>WebDAV, colas persistentes y control de velocidad</h3>
+<p>La versión de escritorio puede activar un servidor WebDAV local para montar el contenido en exploradores compatibles; funciona solo en el propio equipo (127.0.0.1) y en modo lectura salvo que se habilite la escritura. Las subidas y descargas usan colas que sobreviven a cierres de la aplicación, con opciones para pausar, reintentar, limitar el ancho de banda o subir los archivos estrictamente en orden (Amer, 2026).</p>
+
+<h3>Cifrado local opcional</h3>
+<p>Antes de subir un archivo es posible cifrarlo en el propio equipo con XChaCha20-Poly1305, usando una bóveda local, una frase de paso por archivo o ambas. El desarrollador advierte que esta función está en beta, que no ha pasado una auditoría de seguridad independiente y que una contraseña perdida no se puede recuperar (Amer, 2026).</p>
+
+<h2>Requisitos y precio</h2>
+
+<ul>
+  <li><strong>Windows:</strong> Windows 10 u 11 de 64 bits, con instalador que incluye el runtime de Visual C++ necesario.</li>
+  <li><strong>macOS:</strong> imagen de disco para Mac con Apple Silicon y otra para Mac con Intel.</li>
+  <li><strong>Linux:</strong> AppImage, paquete .deb, paquete .rpm o paquete para Arch.</li>
+  <li><strong>Android:</strong> Android 7.0 o superior, incluidos Android TV y Google TV, mediante un APK firmado que no está en Google Play.</li>
+  <li><strong>Cuenta:</strong> una cuenta de Telegram junto a un api_id y un api_hash propios.</li>
+</ul>
+
+<p>Todas las funciones son gratuitas. Las versiones sin pago muestran espacios de patrocinadores, que se pueden quitar con una licencia opcional de apoyo de 5 dólares, de pago único por PayPal, válida para hasta tres dispositivos (Amer, s.f.). La interfaz está disponible en 24 idiomas, entre ellos el español.</p>
+
+<h2>Capturas de pantalla</h2>
+
+<div class="separator" style="text-align:center;">
+  <img src="https://cdn.jsdelivr.net/gh/caamer20/Telegram-Drive@e73f676f09a9e8ad6c406050ecdedb63770557d5/Docs/assets/folders.webp" width="1500" height="916" alt="Telegram Drive mostrando la lista de carpetas y archivos en el escritorio" style="max-width:100%;height:auto;" loading="lazy">
+  <p style="font-size:14px;">Gestión de carpetas y archivos en Telegram Drive. Imagen: repositorio oficial del proyecto en GitHub.</p>
+</div>
+
+<div class="separator" style="text-align:center;">
+  <img src="https://cdn.jsdelivr.net/gh/caamer20/Telegram-Drive@e73f676f09a9e8ad6c406050ecdedb63770557d5/Docs/assets/video.webp" width="1500" height="916" alt="Reproductor de vídeo integrado de Telegram Drive" style="max-width:100%;height:auto;" loading="lazy">
+  <p style="font-size:14px;">Reproducción de vídeo dentro de Telegram Drive. Imagen: repositorio oficial del proyecto en GitHub.</p>
+</div>
+
+<h2>Cómo descargar e instalar Telegram Drive paso a paso</h2>
+
+<h3>Primero: crear las credenciales de la API</h3>
+<ol>
+  <li>Entrar en <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a> con el número de teléfono de la cuenta y el código que llega a Telegram.</li>
+  <li>Abrir <strong>API development tools</strong> y crear una aplicación con un nombre cualquiera.</li>
+  <li>Copiar el <strong>api_id</strong> y el <strong>api_hash</strong> que aparecen en pantalla. Ambos datos son personales y no deben compartirse.</li>
+</ol>
+
+<h3>Windows, macOS y Linux</h3>
+<ol>
+  <li>Abrir la <a href="https://github.com/caamer20/Telegram-Drive/releases/latest" target="_blank" rel="noopener">última versión publicada en GitHub</a>.</li>
+  <li>Descargar el archivo del sistema: el que termina en <strong>x64-setup.exe</strong> para Windows, <strong>aarch64.dmg</strong> para Mac con Apple Silicon, <strong>x64.dmg</strong> para Mac con Intel, o el AppImage, .deb, .rpm o paquete de Arch en Linux.</li>
+  <li>Instalarlo como cualquier otro programa y abrirlo.</li>
+  <li>Escribir el api_id y el api_hash, iniciar sesión con el número de teléfono y el código de Telegram (en escritorio también vale escanear un código QR) y, si la cuenta lo pide, la contraseña en la nube.</li>
+  <li>Elegir Mensajes guardados o crear canales para usarlos como carpetas.</li>
+</ol>
+
+<h3>Android y Google TV</h3>
+<ol>
+  <li>Entrar en la <a href="https://github.com/caamer20/Telegram-Drive/releases" target="_blank" rel="noopener">página de versiones del proyecto</a> y abrir la versión marcada para Android.</li>
+  <li>Descargar el APK universal firmado y permitir la instalación de apps desconocidas para el navegador o el gestor de archivos usado.</li>
+  <li>Instalarlo y, en el primer arranque, introducir el api_id y el api_hash.</li>
+</ol>
+
+<div style="border-left:4px solid #229ED9;padding:12px 16px;margin:24px 0;background:rgba(34,158,217,0.08);">
+  <strong>Consejo:</strong> antes de mapear una carpeta importante con Folder Sync o de probar el cifrado, conviene hacer pruebas con archivos sin valor y mantener siempre una copia de seguridad aparte. El propio desarrollador insiste en que Telegram Drive no sustituye a un respaldo probado, y una frase de paso olvidada deja los archivos cifrados inaccesibles.
+</div>
+
+<h2>Limitaciones a tener en cuenta</h2>
+
+<p>Cada archivo puede pesar como máximo 2 GB, y un poco menos si se cifra. Telegram no fija una cuota total de almacenamiento, pero sí aplica sus propios límites de cuenta, de servicio y de velocidad, de modo que el espacio no debe tomarse como garantizado (Amer, s.f.). Por otro lado, las condiciones de la API de Telegram exigen que cada aplicación use su propio api_id, y Telegram puede cortar el acceso a la API a las aplicaciones que las incumplan (Telegram, s.f.). Por eso conviene usar la herramienta con moderación y dentro de esas reglas.</p>
+
+<p>Tampoco hay que olvidar que los archivos subidos sin cifrar quedan en Telegram en su forma normal, que la sincronización tiene un tope de 50.000 archivos por canal y que las versiones gratuitas pueden conectarse con el proveedor de patrocinios para mostrar anuncios (Amer, 2026).</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<h3>¿Telegram Drive es gratis?</h3>
+<p>Sí. Todas las funciones están disponibles sin pago; la licencia opcional de 5 dólares solo quita los espacios de patrocinadores y no desbloquea funciones (Amer, s.f.).</p>
+
+<h3>¿Por qué pide un api_id y un api_hash?</h3>
+<p>Telegram exige que los clientes de terceros se identifiquen con esas credenciales, y el proyecto no reparte credenciales compartidas, así que cada usuario crea las suyas en my.telegram.org (Amer, 2026).</p>
+
+<h3>¿Hay un límite de tamaño por archivo?</h3>
+<p>Sí. La aplicación limita cada objeto de Telegram a 2 GB, y los archivos cifrados admiten algo menos por el espacio que ocupa el cifrado (Amer, 2026).</p>
+
+<h2>Te puede interesar</h2>
+<ul>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/bitwarden-el-mejor-gestor-de.html">Bitwarden: gestor de contraseñas gratis y de código abierto</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/5-juegos-libres-para-pc-que-vale-la.html">5 juegos libres para PC que vale la pena probar</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/descargar-arke-explorador-de-archivos.html">Descargar Arke: explorador de archivos rápido y gratis para Windows</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/optimizar-pc-con-ia-prompt-seguro.html">Optimizar el PC con IA: prompt seguro para Windows y Mac</a></li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+  <li>Amer, C. (2026). <em>Telegram Drive</em> [Software]. GitHub. <a href="https://github.com/caamer20/Telegram-Drive" target="_blank" rel="noopener">https://github.com/caamer20/Telegram-Drive</a></li>
+  <li>Amer, C. (s.f.). <em>Telegram Drive</em>. <a href="https://telegram-drive.com/" target="_blank" rel="noopener">https://telegram-drive.com/</a></li>
+  <li>Telegram. (s.f.). <em>Telegram API Terms of Service</em>. <a href="https://core.telegram.org/api/terms" target="_blank" rel="noopener">https://core.telegram.org/api/terms</a></li>
+</ul>
+
+<h2>Descarga oficial</h2>
+
+<div class="dl-box" data-repo="caamer20/Telegram-Drive" data-assets="Windows::Instalador x64|x64-setup.exe,macOS::Apple Silicon|aarch64.dmg,macOS::Intel|x64.dmg,Linux::AppImage|amd64.appimage,Linux::Paquete deb|amd64.deb,Linux::Paquete rpm|x86_64.rpm,Linux::Arch|x86_64.pkg.tar.zst" style="background:#fff8f0;border:2px solid #7a3300;border-radius:12px;margin:22px 0;padding:18px;text-align:center"><a class="dl-btn" href="https://github.com/caamer20/Telegram-Drive/releases/latest" rel="noopener" target="_blank" style="background:#1b5e20;border-bottom:4px solid #0d3b11;border-radius:10px;color:#fff;display:inline-block;font-size:20px;font-weight:700;padding:14px 34px;text-decoration:none">⬇ Descargar Telegram Drive</a><div class="dl-meta" style="color:#333;font-size:14px;margin-top:10px">Gratis · GPL-3.0 · Windows, macOS, Linux y Android · Enlace oficial</div></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Telegram Drive",
+      "operatingSystem": "Windows, macOS, Linux, Android",
+      "applicationCategory": "UtilitiesApplication",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "url": "https://telegram-drive.com/",
+      "downloadUrl": "https://github.com/caamer20/Telegram-Drive/releases/latest",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Telegram Drive es gratis?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todas las funciones están disponibles sin pago; la licencia opcional de 5 dólares solo quita los espacios de patrocinadores y no desbloquea funciones." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué pide un api_id y un api_hash?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Telegram exige que los clientes de terceros se identifiquen con esas credenciales, y el proyecto no reparte credenciales compartidas, así que cada usuario crea las suyas en my.telegram.org." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hay un límite de tamaño por archivo?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. La aplicación limita cada objeto de Telegram a 2 GB, y los archivos cifrados admiten algo menos por el espacio que ocupa el cifrado." }
+        }
+      ]
+    }
+  ]
+}
+</script>
