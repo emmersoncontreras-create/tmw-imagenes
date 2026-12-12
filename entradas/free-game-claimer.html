@@ -1,0 +1,79 @@
+<div class="separator" style="clear:both;text-align:center;"><img alt="Free Game Claimer, extensión para reclamar juegos gratis de Epic, Steam y GOG" border="0" height="675" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@93f7366/free-game-claimer-portada.jpg" style="max-width:100%;height:auto;" width="1200" /></div>
+
+<p>¿Cuántos juegos gratis se han perdido por olvidar entrar a Epic Games Store un jueves? Las tiendas de PC regalan títulos cada semana, aunque cada una lo hace a su ritmo, con su propia página de ofertas y con plazos que terminan sin aviso. Free Game Claimer nace para resolver ese descuido: es una extensión libre para Chrome y Firefox que revisa varias tiendas de forma periódica, detecta los juegos gratuitos de temporada y los añade a la biblioteca de quien la instala, usando la sesión que ya está abierta en el navegador.</p>
+
+<h2>¿Qué es Free Game Claimer?</h2>
+<p>Se trata de un proyecto de código abierto publicado en GitHub bajo licencia GPL-3.0, desarrollado con WXT, React y TypeScript. A diferencia de los scripts que se ejecutan en un servidor o en Docker, esta herramienta vive dentro del navegador, de manera que no exige instalar nada adicional en el equipo ni dejar un programa corriendo aparte. Su funcionamiento consiste en abrir la página de la tienda en una pestaña, recorrer los pasos de reclamo como lo haría una persona y esperar unos segundos entre un juego y el siguiente.</p>
+<p>La extensión cubre cinco frentes: Epic Games Store, Steam, GOG, IndieGala y Prime Gaming. Cada tienda se activa o desactiva por separado desde los ajustes, mientras que la ventana emergente muestra en una sola lista los juegos gratis vigentes junto con los próximos, con filtro por tienda.</p>
+
+<h2>Funciones principales</h2>
+<h3>Reclamo automático por tienda</h3>
+<p>En Epic reclama el juego semanal, las rebajas del 100 % y las promociones gratuitas de la versión móvil para Android e iOS, esta última disponible solo en la Unión Europea. En Steam añade los juegos que pasan a ser gratis para siempre, con un filtro opcional de valoración mínima para evitar títulos mal calificados. GOG aporta sus sorteos, mientras que IndieGala suma sus juegos gratuitos y la Rueda de la Fortuna diaria, cuyas claves de Steam se activan sin intervención.</p>
+<h3>Prime Gaming con canje de códigos</h3>
+<p>Para quienes pagan Amazon Prime, la extensión reclama las ofertas de Prime Gaming y canjea los códigos en Amazon Games, Epic, GOG, Microsoft Store o Legacy Games. Este apartado depende de la suscripción, por lo que sin Amazon Prime no aporta ningún juego.</p>
+<h3>Horario configurable</h3>
+<p>La revisión puede hacerse al abrir el navegador, cada 1, 6 o 12 horas, o una vez al día a una hora fija; además, el botón de reclamar ahora fuerza una búsqueda inmediata. Tras la instalación, la primera revisión se ejecuta pasados 30 minutos.</p>
+<h3>Códigos pendientes y estado de sesión</h3>
+<p>Cuando una tienda pide un captcha o un nuevo inicio de sesión, el código no se pierde: queda guardado en la ventana emergente con botones para copiarlo o reintentar el canje. La misma ventana indica en qué tiendas hay sesión iniciada, algo útil para detectar por qué un juego no llegó a la biblioteca.</p>
+
+<h2>Requisitos y precio</h2>
+<ul>
+<li><strong>Navegador:</strong> Google Chrome (y navegadores basados en Chromium que usen la Chrome Web Store) o Mozilla Firefox de escritorio.</li>
+<li><strong>Cuentas:</strong> sesión iniciada en cada tienda que se quiera usar; la extensión aprovecha esas sesiones y no maneja contraseñas.</li>
+<li><strong>Prime Gaming:</strong> requiere una suscripción activa a Amazon Prime.</li>
+<li><strong>Precio:</strong> gratis y sin planes de pago; el autor acepta donaciones voluntarias.</li>
+<li><strong>Idioma:</strong> la interfaz está traducida a varios idiomas, entre ellos el español.</li>
+</ul>
+
+<h2>Capturas de pantalla</h2>
+<div class="separator" style="clear:both;text-align:center;"><img alt="Free Game Claimer: lista de juegos gratis filtrada por tienda" height="600" loading="lazy" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@93f7366/free-game-claimer-juegos.webp" style="max-width:100%;height:auto;" width="960" /></div>
+<p style="font-size:14px;text-align:center;">Lista de juegos gratis actuales y próximos, con filtro por tienda. Fuente: Chrome Web Store.</p>
+<div class="separator" style="clear:both;text-align:center;"><img alt="Free Game Claimer: ajustes de horario, valoración mínima de Steam y conexión de tiendas" height="600" loading="lazy" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@93f7366/free-game-claimer-ajustes.webp" style="max-width:100%;height:auto;" width="960" /></div>
+<p style="font-size:14px;text-align:center;">Ajustes: horario de revisión, valoración mínima en Steam y estado de cada tienda. Fuente: Chrome Web Store.</p>
+<div class="separator" style="clear:both;text-align:center;"><img alt="Free Game Claimer: código pendiente de canje manual" height="600" loading="lazy" src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@93f7366/free-game-claimer-codigos.webp" style="max-width:100%;height:auto;" width="960" /></div>
+<p style="font-size:14px;text-align:center;">Códigos que requieren canje manual, listos para copiar. Fuente: Chrome Web Store.</p>
+
+<h2>Cómo descargar e instalar paso a paso</h2>
+<ol>
+<li>Abrir la ficha oficial según el navegador: <a href="https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk" rel="noopener" target="_blank">Chrome Web Store</a> o <a href="https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/" rel="noopener" target="_blank">Firefox Add-ons</a>. Si aún falta el navegador, el blog tiene guías para <a href="https://www.tecnomasterworld.com/2017/11/descargar-google-chrome-para-instalar.html">descargar Google Chrome</a> y <a href="https://www.tecnomasterworld.com/2018/01/descargar-firefox-58-mas-rapido-que.html">descargar Firefox</a>.</li>
+<li>Pulsar <em>Añadir a Chrome</em> o <em>Añadir a Firefox</em> y aceptar el aviso del navegador.</li>
+<li>Iniciar sesión, en pestañas normales, en <a href="https://store.epicgames.com/" rel="noopener" target="_blank">Epic Games Store</a>, <a href="https://store.steampowered.com/" rel="noopener" target="_blank">Steam</a> y las demás tiendas que se vayan a usar.</li>
+<li>Abrir la extensión desde la barra del navegador y revisar los ajustes: Epic y Steam vienen activados; GOG, IndieGala y Prime Gaming solicitan permiso de acceso al sitio cuando se encienden.</li>
+<li>Elegir el horario de revisión y, si se desea, pulsar el botón de reclamar ahora para la primera búsqueda.</li>
+</ol>
+
+<div style="border-left:4px solid #7c3aed;padding:12px 16px;margin:24px 0;background:rgba(124,58,237,0.08);"><strong>Consejo:</strong> conviene mirar la ventana emergente una vez por semana. Si aparece un código en la sección de canje manual o una tienda figura sin sesión, basta con iniciar sesión de nuevo y pulsar reintentar para no perder el juego antes de que termine la promoción.</div>
+
+<h2>Privacidad y limitaciones</h2>
+<p>Según su documentación, la extensión no incluye analítica ni rastreo, guarda los ajustes dentro del navegador y solo envía el correo de Legacy Games a esa misma tienda. Hay un detalle que conviene conocer: al desinstalarla se abre una página de opiniones en el sitio del autor que recibe la versión de la extensión y el navegador usado, más el idioma y la fecha de instalación en el caso de Chrome.</p>
+<p>Tampoco funciona en segundo plano con el navegador cerrado, porque las revisiones ocurren al abrirlo o según el horario mientras sigue en ejecución. Un captcha o una sesión caducada detienen el reclamo de ese juego hasta que se resuelva a mano, de modo que la automatización ahorra tiempo sin eliminar del todo la supervisión. Como con cualquier complemento que actúa sobre las cuentas, vale la pena instalarlo solo desde las tiendas oficiales, tal como se explica en la entrada sobre <a href="https://www.tecnomasterworld.com/2017/10/ten-cuidado-safebrowse-usa-los-recursos.html">extensiones que minan criptomonedas</a>.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Free Game Claimer pide la contraseña de las tiendas?</h3>
+<p>No. La extensión usa las sesiones ya iniciadas en el navegador y nunca maneja contraseñas (spin311, 2026a).</p>
+<h3>¿Hace falta Amazon Prime?</h3>
+<p>Solo para la sección de Prime Gaming. Epic, Steam, GOG e IndieGala funcionan sin ninguna suscripción (spin311, 2026a).</p>
+<h3>¿Qué pasa si una tienda pide un captcha?</h3>
+<p>El código queda guardado en la ventana emergente como pendiente de canje manual, con opciones para copiarlo o reintentarlo (spin311, 2026b).</p>
+
+<h2>Te puede interesar</h2>
+<ul>
+<li><a href="https://www.tecnomasterworld.com/2026/12/5-juegos-libres-para-pc-que-vale-la.html">5 juegos libres para PC que vale la pena probar</a></li>
+<li><a href="https://www.tecnomasterworld.com/2017/10/ten-cuidado-safebrowse-usa-los-recursos.html">Extensiones que minan criptomonedas: el caso SafeBrowse y cómo proteger tu navegador</a></li>
+<li><a href="https://www.tecnomasterworld.com/2018/01/descargar-firefox-58-mas-rapido-que.html">Descargar Mozilla Firefox: navegador libre y de código abierto</a></li>
+<li><a href="https://www.tecnomasterworld.com/2017/11/descargar-google-chrome-para-instalar.html">Descargar Google Chrome: navegador oficial para Windows, Mac y Linux</a></li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+<li>spin311. (2026a). <em>Free Game Claimer</em> [Software]. GitHub. <a href="https://github.com/spin311/epic-free-games-claim" rel="noopener" target="_blank">https://github.com/spin311/epic-free-games-claim</a></li>
+<li>spin311. (2026b). <em>Free Game Claimer: Epic, Steam, GOG, Prime</em> [Extensión de navegador]. Chrome Web Store. <a href="https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk" rel="noopener" target="_blank">https://chromewebstore.google.com/detail/free-game-claimer-for-ste/mndghaafpgiinfecbbbcppppiblmjepk</a></li>
+<li>spin311. (2026c). <em>Free Game Claimer</em> [Complemento de Firefox]. Mozilla Add-ons. <a href="https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/" rel="noopener" target="_blank">https://addons.mozilla.org/firefox/addon/free-game-claime-steam-epic/</a></li>
+</ul>
+
+<h2>Descarga oficial</h2>
+<div class="dl-box" style="background:#fff8f0;border:2px solid #7a3300;border-radius:12px;margin:22px 0;padding:18px;text-align:center"><a class="dl-btn" href="https://github.com/spin311/epic-free-games-claim" rel="noopener" target="_blank" style="background:#1b5e20;border-bottom:4px solid #0d3b11;border-radius:10px;color:#fff;display:inline-block;font-size:20px;font-weight:700;padding:14px 34px;text-decoration:none">⬇ Instalar Free Game Claimer</a><div class="dl-meta" style="color:#333;font-size:14px;margin-top:10px">Gratis · GPL-3.0 · Chrome y Firefox · Enlace oficial</div></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Free Game Claimer","operatingSystem":"Chrome, Firefox","applicationCategory":"BrowserApplication","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://github.com/spin311/epic-free-games-claim"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Free Game Claimer pide la contraseña de las tiendas?","acceptedAnswer":{"@type":"Answer","text":"No. La extensión usa las sesiones ya iniciadas en el navegador y nunca maneja contraseñas."}},{"@type":"Question","name":"¿Hace falta Amazon Prime?","acceptedAnswer":{"@type":"Answer","text":"Solo para la sección de Prime Gaming. Epic, Steam, GOG e IndieGala funcionan sin ninguna suscripción."}},{"@type":"Question","name":"¿Qué pasa si una tienda pide un captcha?","acceptedAnswer":{"@type":"Answer","text":"El código queda guardado en la ventana emergente como pendiente de canje manual, con opciones para copiarlo o reintentarlo."}}]}]}
+</script>
