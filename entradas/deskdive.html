@@ -1,0 +1,153 @@
+<div class="separator" style="text-align:center;margin-bottom:16px;">
+  <img src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@3d8c7b1/deskdive-portada.jpg" width="1200" height="675" alt="DeskDive, alternativa gratis y de código abierto a OpenAI Skydive para Windows, Mac y Linux" style="max-width:100%;height:auto;">
+</div>
+
+<p>¿DeskDive es la versión de OpenAI para Windows y Linux? No. En los últimos días circularon publicaciones que lo presentaban como una herramienta oficial de OpenAI, pero se trata de un proyecto independiente, publicado en GitHub por el usuario lymvista, que se define a sí mismo como una alternativa de código abierto a Skydive. Ninguna página del proyecto declara relación alguna con OpenAI; al contrario, lo compara con el producto de esa empresa como si fuera su competencia (lymvista, 2026a).</p>
+
+<p>La aclaración importa porque DeskDive pide permisos muy delicados: ver la pantalla y mover el ratón y el teclado en nombre del usuario. Antes de instalarlo conviene saber qué es, de dónde sale y qué precauciones tomar.</p>
+
+<h2>Primero, ¿qué es OpenAI Skydive?</h2>
+
+<p>OpenAI presentó Skydive el 14 de diciembre de 2026 como un nuevo modo de la aplicación de ChatGPT para Mac. Con él, ChatGPT observa la pantalla en tiempo real y puede manejar el equipo mientras la persona le habla o le escribe: abrir aplicaciones, navegar por archivos, escribir y completar tareas (Clover, 2026). Solo funciona en macOS y está reservado a los planes Pro, fuera del Reino Unido, el Espacio Económico Europeo y Suiza, y a los asientos Premium de ChatGPT Business; no llega a los planes Free, Go ni Plus (OpenAI, s.f.).</p>
+
+<h2>¿Qué es DeskDive?</h2>
+
+<p>DeskDive persigue la misma idea, un agente que mira el escritorio y actúa sobre él, pero con tres diferencias de fondo. Es software libre con licencia doble MIT o Apache-2.0, a elección de quien lo use. Funciona con el modelo que se le conecte: DeepSeek, Gemini Live, Ollama en local o cualquier servicio compatible con la API de OpenAI. Y publica versiones para Windows, macOS y Linux en un único ejecutable escrito en Rust de unos 17 MB, sin Electron ni navegador incrustado (lymvista, 2026a).</p>
+
+<p>El repositorio se creó el 15 de diciembre de 2026 y en tres días ya había publicado varias versiones; a 17 de diciembre superaba las 1.900 estrellas en GitHub. Es un proyecto muy joven, mantenido desde una cuenta personal, así que cambia casi a diario.</p>
+
+<h2>Funciones principales</h2>
+
+<h3>Control por voz o por texto</h3>
+<p>Puede trabajar en una sesión de voz y pantalla o en un modo solo texto que no usa el micrófono. Según la documentación, sirve para revisar una ventana abierta, resumir un error que aparece en pantalla o rellenar un formulario entre varias aplicaciones de escritorio (lymvista, 2026a).</p>
+
+<h3>Servidor MCP para agentes de programación</h3>
+<p>Incluye un servidor MCP que permite conectarlo a Claude Code, Codex, Cursor u OpenCode. Desde ahí el agente puede tomar capturas, ejecutar clics o pulsaciones, dibujar marcas temporales en la pantalla y detener la sesión (lymvista, 2026a).</p>
+
+<h3>Frenos de seguridad locales</h3>
+<p>Mover el ratón físico o pulsar cualquier tecla pausa la automatización al instante; pulsar Escape dos veces o el botón Stop la detiene. Las acciones que el programa considera destructivas quedan congeladas hasta que alguien pulsa Confirmar en el propio escritorio, y el autor asegura que ni las llamadas MCP ni las pulsaciones simuladas pueden saltarse ese paso (lymvista, 2026a).</p>
+
+<h3>Modo totalmente local</h3>
+<p>Con Ollama y un reconocimiento de voz local, las capturas y el audio no salen del equipo. En cambio, con DeepSeek u otro servicio en la nube se envían capturas y texto en cada turno, y con Gemini Live el audio del micrófono y capturas periódicas viajan de forma continua mientras la sesión está activa (lymvista, 2026a).</p>
+
+<h2>Cifras de rendimiento: lo que dice el autor</h2>
+
+<p>La página del proyecto anuncia capturas de pantalla 1080p en 5,74 ms y bucles de control de unos 49 ms por paso. Son mediciones del propio desarrollador en un equipo con Intel Core i9-14900KF, una NVIDIA RTX 4090 y Linux X11, no pruebas independientes (lymvista, 2026a). En la práctica, la velocidad real depende sobre todo del modelo de IA que se conecte, algo que el mismo README reconoce.</p>
+
+<h2>Requisitos y compatibilidad</h2>
+
+<ul>
+  <li><strong>Windows:</strong> archivo ZIP para Windows de 64 bits. El ejecutable no tiene firma digital, de modo que SmartScreen puede mostrar un aviso (lymvista, 2026a).</li>
+  <li><strong>macOS:</strong> versiones para Apple Silicon e Intel. No están notarizadas, así que Gatekeeper puede bloquearlas, y el sistema pide por separado los permisos de Grabación de pantalla y Accesibilidad (lymvista, 2026b).</li>
+  <li><strong>Linux:</strong> archivos para x86_64 y ARM64. La plataforma más probada es X11; en Wayland funciona a través de XWayland, mientras que el soporte nativo sigue en desarrollo (lymvista, 2026a).</li>
+  <li><strong>Modelo de IA:</strong> una clave de API de DeepSeek o Gemini, que se paga aparte a cada proveedor, o bien Ollama instalado en el equipo, sin coste de API. No necesita tarjeta gráfica NVIDIA salvo para los módulos opcionales de GPU.</li>
+</ul>
+
+<p>DeskDive en sí es gratuito. Lo que puede costar dinero es el servicio de IA en la nube que se le conecte, que cobra según su propia tarifa.</p>
+
+<h2>Capturas de pantalla</h2>
+
+<div class="separator" style="text-align:center;">
+  <img src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@3d8c7b1/deskdive-confirmar.webp" width="960" height="540" alt="DeskDive pidiendo confirmación antes de borrar un lienzo en Excalidraw dentro de Google Chrome" style="max-width:100%;height:auto;" loading="lazy">
+  <p style="font-size:14px;">DeskDive detiene una acción destructiva hasta que se pulsa Confirmar. Imagen: fotograma de la demostración del repositorio oficial en GitHub.</p>
+</div>
+
+<div class="separator" style="text-align:center;">
+  <img src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@3d8c7b1/deskdive-como-funciona.webp" width="960" height="540" alt="Esquema de funcionamiento de DeskDive: captura, planificación, puerta de seguridad y ejecución" style="max-width:100%;height:auto;" loading="lazy">
+  <p style="font-size:14px;">Ciclo de trabajo de DeskDive según su autor. Imagen: repositorio oficial del proyecto en GitHub.</p>
+</div>
+
+<h2>Cómo descargar e instalar DeskDive paso a paso</h2>
+
+<p>El proyecto ofrece instaladores de una sola línea que descargan y ejecutan un script directamente desde internet. Para tener más control es preferible descargar el archivo de la versión y comprobar su huella antes de abrirlo:</p>
+
+<ol>
+  <li>Abrir la <a href="https://github.com/lymvista/DeskDive/releases/latest" target="_blank" rel="noopener">última versión publicada en GitHub</a>.</li>
+  <li>Descargar el archivo del sistema: el que termina en <strong>x86_64-pc-windows-msvc.zip</strong> para Windows, <strong>aarch64-apple-darwin.tar.gz</strong> para Mac con Apple Silicon, <strong>x86_64-apple-darwin.tar.gz</strong> para Mac con Intel, o <strong>x86_64-unknown-linux-gnu.tar.gz</strong> o <strong>aarch64-unknown-linux-gnu.tar.gz</strong> en Linux. Descargar también el archivo <strong>SHA256SUMS</strong> de esa misma página.</li>
+  <li>Comparar la huella SHA-256 del archivo descargado con la que figura en SHA256SUMS. Si no coincide, borrarlo.</li>
+  <li>Descomprimir el archivo y abrir una terminal en la carpeta del ejecutable.</li>
+  <li>En Mac, seguir la <a href="https://github.com/lymvista/DeskDive/blob/main/docs/macos.md" target="_blank" rel="noopener">guía oficial para macOS</a> para autorizar el binario y conceder Grabación de pantalla y Accesibilidad. En Linux con Wayland, revisar la <a href="https://github.com/lymvista/DeskDive/blob/main/docs/wayland.md" target="_blank" rel="noopener">guía de Wayland y X11</a>.</li>
+  <li>Ejecutar <code>deskdive doctor --json</code>, que revisa pantalla y audio sin cuentas ni claves.</li>
+  <li>Para usarlo sin enviar nada a la nube, instalar <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> y apuntar el archivo de configuración de ejemplo a la dirección local. Si se prefiere DeepSeek o Gemini, guardar la clave en el archivo <code>~/.config/deskdive/env</code> con permisos restringidos, como indica el README.</li>
+  <li>Empezar con una tarea inofensiva en modo texto, por ejemplo <code>deskdive run --text-only --prompt "Describe la ventana activa."</code></li>
+</ol>
+
+<div style="border-left:4px solid #d94e28;padding:12px 16px;margin:24px 0;background:rgba(217,78,40,0.08);">
+  <strong>Aviso de seguridad:</strong> DeskDive puede ver todo lo que hay en pantalla y mover el ratón y el teclado como si fuera el usuario. Es un proyecto de pocos días, sin auditoría externa conocida y con binarios sin firmar, y su instalación rápida ejecuta scripts descargados con <code>curl | sh</code> o <code>irm | iex</code>. Lo prudente es probarlo en una máquina virtual o en una cuenta de usuario secundaria, cerrar antes el correo, el banco y cualquier ventana con datos personales, empezar en modo solo texto y no dejarlo trabajando sin supervisión. El README también propone pedirle a un agente de programación que lo instale y configure por su cuenta; es más seguro hacerlo a mano y revisar cada paso.
+</div>
+
+<h2>Limitaciones a tener en cuenta</h2>
+
+<p>La única plataforma que el autor dice haber probado en vivo es Linux con X11. Las versiones de Windows y macOS se publican en cada lanzamiento, pero son más recientes y pueden comportarse de forma distinta. En Wayland nativo todavía puede capturar la pantalla, aunque no mover el ratón ni pulsar teclas (lymvista, 2026a).</p>
+
+<p>Tampoco hay que perder de vista la privacidad: salvo en el modo local con Ollama, las capturas de pantalla viajan al proveedor de IA elegido, que las trata según sus propias condiciones. Y como el proyecto publica versiones nuevas casi cada día, lo que hoy funciona de una manera puede cambiar mañana.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<h3>¿DeskDive es de OpenAI?</h3>
+<p>No. Es un proyecto independiente del usuario lymvista en GitHub que se presenta como alternativa de código abierto a OpenAI Skydive; el repositorio no declara ninguna relación con OpenAI (lymvista, 2026a).</p>
+
+<h3>¿DeskDive es gratis?</h3>
+<p>Sí. Se distribuye con licencia MIT o Apache-2.0 sin coste. Solo se paga el servicio de IA en la nube que se conecte; con Ollama en local no hay gasto de API (lymvista, 2026a).</p>
+
+<h3>¿Necesita ChatGPT Pro o un Mac?</h3>
+<p>No. A diferencia de Skydive, que exige la app de ChatGPT para Mac y un plan Pro o Business con asiento Premium, DeskDive ofrece versiones para Windows, macOS y Linux y funciona con la clave o el modelo local que se configure (lymvista, 2026a; OpenAI, s.f.).</p>
+
+<h2>Te puede interesar</h2>
+<ul>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/optimizar-pc-con-ia-prompt-seguro.html">Optimizar el PC con IA: prompt seguro para Windows y Mac</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/claude-duet-agente-ia-proactivo-anthropic.html">Claude Duet: la IA que te escribe primero, ya sin espera</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/screenbench-banco-de-diseno-de.html">ScreenBench: banco de diseño de UI para agentes de IA</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/descargar-callmd-graba-transcribe-y.html">Descargar Call.md: graba y resume reuniones con IA en tu Mac</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/10-repositorios-de-github-para-mejorar.html">10 repositorios de GitHub para mejorar diseños web con IA</a></li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+  <li>Clover, J. (2026, 14 de diciembre). <em>OpenAI launches Skydive for real-time Mac control in ChatGPT</em>. MacRumors. <a href="https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/" target="_blank" rel="noopener">https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/</a></li>
+  <li>lymvista. (2026a). <em>DeskDive</em> [Software]. GitHub. <a href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener">https://github.com/lymvista/DeskDive</a></li>
+  <li>lymvista. (2026b). <em>macOS setup and display capture</em>. GitHub. <a href="https://github.com/lymvista/DeskDive/blob/main/docs/macos.md" target="_blank" rel="noopener">https://github.com/lymvista/DeskDive/blob/main/docs/macos.md</a></li>
+  <li>OpenAI. (s.f.). <em>Using Skydive on your Mac</em>. OpenAI Help Center. <a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" target="_blank" rel="noopener">https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac</a></li>
+</ul>
+
+<h2>Descarga oficial</h2>
+
+<div class="dl-box" data-repo="lymvista/DeskDive" data-assets="Windows::x64 (ZIP)|x86_64-pc-windows-msvc.zip,macOS::Apple Silicon|aarch64-apple-darwin.tar.gz,macOS::Intel|x86_64-apple-darwin.tar.gz,Linux::x86_64|x86_64-unknown-linux-gnu.tar.gz,Linux::ARM64|aarch64-unknown-linux-gnu.tar.gz" style="background:#fff8f0;border:2px solid #7a3300;border-radius:12px;margin:22px 0;padding:18px;text-align:center"><a class="dl-btn" href="https://github.com/lymvista/DeskDive/releases/latest" rel="noopener" target="_blank" style="background:#1b5e20;border-bottom:4px solid #0d3b11;border-radius:10px;color:#fff;display:inline-block;font-size:20px;font-weight:700;padding:14px 34px;text-decoration:none">⬇ Descargar DeskDive</a><div class="dl-meta" style="color:#333;font-size:14px;margin-top:10px">Gratis · MIT o Apache-2.0 · Windows, macOS y Linux · Enlace oficial</div></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DeskDive",
+      "operatingSystem": "Windows, macOS, Linux",
+      "applicationCategory": "UtilitiesApplication",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://github.com/lymvista/DeskDive",
+      "downloadUrl": "https://github.com/lymvista/DeskDive/releases/latest",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿DeskDive es de OpenAI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Es un proyecto independiente del usuario lymvista en GitHub que se presenta como alternativa de código abierto a OpenAI Skydive; el repositorio no declara ninguna relación con OpenAI." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿DeskDive es gratis?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Se distribuye con licencia MIT o Apache-2.0 sin coste. Solo se paga el servicio de IA en la nube que se conecte; con Ollama en local no hay gasto de API." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesita ChatGPT Pro o un Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. A diferencia de Skydive, que exige la app de ChatGPT para Mac y un plan Pro o Business con asiento Premium, DeskDive ofrece versiones para Windows, macOS y Linux y funciona con la clave o el modelo local que se configure." }
+        }
+      ]
+    }
+  ]
+}
+</script>
