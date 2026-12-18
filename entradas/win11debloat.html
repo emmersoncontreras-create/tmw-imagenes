@@ -1,0 +1,143 @@
+<div class="separator" style="text-align:center;margin-bottom:16px;">
+  <img src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@2d73994/win11debloat-portada.jpg" width="1200" height="675" alt="Win11Debloat, script gratis y de código abierto para limpiar y personalizar Windows 11 y Windows 10" style="max-width:100%;height:auto;">
+</div>
+
+<p>Un equipo con Windows 11 recién estrenado suele llegar con aplicaciones que nadie pidió, sugerencias en el menú Inicio, anuncios en la pantalla de bloqueo y funciones de inteligencia artificial activadas por defecto. Quitar todo eso a mano obliga a recorrer decenas de pantallas de Configuración y a desinstalar las apps una por una. Win11Debloat reúne ese trabajo en un solo script de PowerShell que no necesita instalación (Raphire, 2026).</p>
+
+<p>El proyecto lo mantiene el desarrollador Raphire en GitHub, se distribuye con licencia MIT y, a diciembre de 2026, supera las 65.000 estrellas en la plataforma. A pesar del nombre, también sirve en Windows 10, aunque algunas opciones solo existen en determinadas versiones del sistema (Raphire, s.f.-a). Antes de usarlo conviene entender qué cambia y cómo deshacerlo, porque toca ajustes profundos del sistema.</p>
+
+<h2>¿Qué hace Win11Debloat?</h2>
+
+<p>Al ejecutarse abre una ventana con casillas agrupadas por temas. La persona marca lo que quiere cambiar y deja sin tocar lo demás. También ofrece un modo por defecto con los ajustes que el autor recomienda para la mayoría de usuarios, entre ellos crear un punto de restauración, desactivar la telemetría y los anuncios personalizados, apagar Copilot y Recall y mostrar las extensiones de los archivos (Raphire, s.f.-c).</p>
+
+<h3>Aplicaciones preinstaladas</h3>
+<p>Permite desinstalar una lista amplia de apps que trae Windows, como Clipchamp, Microsoft To Do, Teams, Centro de opiniones o las antiguas apps de MSN. La selección se elige casilla por casilla (Raphire, s.f.-c).</p>
+
+<h3>Privacidad y contenido sugerido</h3>
+<p>Desactiva la telemetría, los datos de diagnóstico, el historial de actividad, el seguimiento de apps abiertas y los anuncios personalizados. También quita consejos, sugerencias y publicidad en Windows, en la pantalla de bloqueo y en Microsoft Edge, además de los anuncios de Microsoft 365 en la página de inicio de Configuración (Raphire, 2026).</p>
+
+<h3>Funciones de inteligencia artificial</h3>
+<p>Desactiva y quita Microsoft Copilot y Windows Recall, impide que el servicio de IA arranque solo y apaga las funciones de IA de Edge, Chrome, Paint y el Bloc de notas. En la captura oficial del programa aparece además una casilla para desactivar Click to Do (Raphire, 2026).</p>
+
+<h3>Búsqueda, barra de tareas y Explorador</h3>
+<p>Quita la búsqueda web de Bing y la integración de Copilot en el buscador de Windows, oculta los widgets, recupera el menú contextual clásico de Windows 10, añade la opción Finalizar tarea al clic derecho de la barra de tareas y muestra archivos ocultos o extensiones en el Explorador (Raphire, 2026).</p>
+
+<h3>Windows Update y otras opciones</h3>
+<p>Puede retrasar las actualizaciones, evitar reinicios automáticos, desactivar las actualizaciones de controladores y frenar la instalación automática de apps de fabricantes. Para administradores incluye una interfaz por línea de comandos, modo Sysprep y la opción de aplicar los cambios a otro usuario (Raphire, 2026).</p>
+
+<h2>Capturas de pantalla</h2>
+
+<div class="separator" style="text-align:center;">
+  <img src="https://cdn.jsdelivr.net/gh/emmersoncontreras-create/tmw-imagenes@2d73994/win11debloat-ajustes.webp" width="960" height="675" alt="Pantalla de ajustes del sistema de Win11Debloat con opciones de privacidad, IA, Windows Update y barra de tareas" style="max-width:100%;height:auto;" loading="lazy">
+  <p style="font-size:14px;">Pantalla System Tweaks de Win11Debloat en modo claro y oscuro. Imagen: repositorio oficial del proyecto en GitHub.</p>
+</div>
+
+<h2>Antes de empezar: riesgos y punto de restauración</h2>
+
+<p>El propio autor advierte que el script se usa bajo responsabilidad de quien lo ejecuta, aunque asegura haber cuidado que no rompa funciones del sistema (Raphire, 2026). Hay tres detalles que conviene tener presentes:</p>
+
+<ul>
+  <li><strong>Punto de restauración:</strong> el modo por defecto intenta crear uno, pero lo más prudente es crearlo a mano antes de empezar. Basta con buscar «Crear un punto de restauración» en el menú Inicio, pulsar Crear y ponerle un nombre.</li>
+  <li><strong>Aviso de «administrado por la organización»:</strong> algunos ajustes se aplican mediante directivas locales, por eso Windows y Edge pueden mostrar ese mensaje aunque el equipo no pertenezca a ninguna empresa (Raphire, s.f.-a).</li>
+  <li><strong>Equipos del trabajo o de estudio:</strong> en un PC administrado por una empresa o una institución no conviene ejecutarlo sin permiso del área de sistemas.</li>
+</ul>
+
+<h2>Cómo usar Win11Debloat paso a paso</h2>
+
+<p>El método rápido del repositorio descarga la última versión publicada en GitHub, comprueba su huella SHA-256 y la abre con permisos de administrador:</p>
+
+<ol>
+  <li>Crear un punto de restauración, como se explica arriba.</li>
+  <li>Hacer clic derecho en el botón Inicio y abrir <strong>Terminal</strong> o <strong>Windows PowerShell</strong>.</li>
+  <li>Copiar y pegar el comando oficial que aparece en el <a href="https://github.com/Raphire/Win11Debloat#quick-method" target="_blank" rel="noopener">README del repositorio</a>:
+<pre><code>&amp; ([scriptblock]::Create((irm "https://debloat.raphi.re/")))</code></pre></li>
+  <li>Aceptar el aviso de Control de cuentas de usuario, porque el script necesita permisos de administrador.</li>
+  <li>Elegir <strong>Default Mode</strong> para aplicar los ajustes recomendados, o el modo personalizado para marcar cada opción. Leer cada casilla antes de continuar.</li>
+  <li>Reiniciar el equipo cuando termine para que todos los cambios surtan efecto.</li>
+</ol>
+
+<p>Quien prefiera no ejecutar código descargado desde una dirección web puede bajar el archivo ZIP desde la <a href="https://github.com/Raphire/Win11Debloat/releases/latest" target="_blank" rel="noopener">página de versiones en GitHub</a>, descomprimirlo y hacer doble clic en <strong>Run.bat</strong>, aceptando después el aviso de administrador (Raphire, 2026).</p>
+
+<div style="background:#eef6ff;border-left:4px solid #1565c0;border-radius:8px;margin:18px 0;padding:14px 16px;">
+  <p style="margin:0;"><strong>Consejo:</strong> no hace falta aplicar todo de una vez. Es más seguro empezar por privacidad, anuncios e IA, usar el equipo unos días y después decidir qué aplicaciones quitar.</p>
+</div>
+
+<h2>Cómo revertir los cambios</h2>
+
+<p>Casi todos los ajustes se deshacen ejecutando de nuevo el script, con la casilla <strong>Detect applied tweaks</strong> activada, y desmarcando lo que se quiera recuperar. Desde la versión 2026.05.10 el programa guarda además una copia del registro antes de aplicar cambios, que se restaura desde el menú de opciones con <strong>Restore backup</strong>. Esa copia no reinstala las aplicaciones quitadas (Raphire, s.f.-b).</p>
+
+<p>Casi todas las apps vuelven desde la Microsoft Store, su sitio web o WinGet. Según la wiki del proyecto, las únicas que no se recuperan con facilidad son la propia Microsoft Store y el componente XboxSpeechToTextOverlay, así que conviene no desinstalar la tienda. Si algo falla, queda el punto de restauración del sistema, que no borra documentos pero sí quita programas, controladores y actualizaciones instalados después (Raphire, s.f.-b).</p>
+
+<h2>Limitaciones</h2>
+
+<p>Es una herramienta pensada para usuarios que saben qué están desactivando. Funciones como los widgets o la búsqueda de Bing requieren reinstalar apps de la Microsoft Store para volver, y algunas casillas solo aparecen en ciertas compilaciones de Windows (Raphire, s.f.-b; Raphire, s.f.-c). Tampoco convierte un equipo lento en uno rápido: quita procesos y distracciones, pero no sustituye un buen mantenimiento.</p>
+
+<h2>Preguntas frecuentes</h2>
+
+<h3>¿Win11Debloat es gratis y seguro?</h3>
+<p>Es gratuito y de código abierto con licencia MIT, de modo que cualquiera puede revisar el código en GitHub. El autor advierte que se usa bajo responsabilidad propia, por lo que se recomienda crear un punto de restauración antes (Raphire, 2026).</p>
+
+<h3>¿Funciona en Windows 10?</h3>
+<p>Sí. La wiki indica que funciona en Windows 10 y en Windows 11, aunque algunas opciones dependen de la versión del sistema (Raphire, s.f.-a).</p>
+
+<h3>¿Se pueden deshacer los cambios?</h3>
+<p>Sí. La mayoría se revierte ejecutando de nuevo el script o restaurando la copia del registro que crea, y casi todas las apps se reinstalan desde la Microsoft Store (Raphire, s.f.-b).</p>
+
+<h2>Te puede interesar</h2>
+<ul>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/descargar-windows-update-blocker.html">Windows Update Blocker: bloquea actualizaciones de Windows</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/optimizar-pc-con-ia-prompt-seguro.html">Optimizar el PC con IA: prompt seguro para Windows y Mac</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/descargar-rustwtm-administrador-de.html">Descargar RustWTM: administrador de tareas para Windows</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2026/12/descargar-wisp-lanzador-y-dock-gratis.html">Descargar Wisp: lanzador y dock gratis para Windows 11</a></li>
+  <li><a href="https://www.tecnomasterworld.com/2017/08/guia-definitiva-de-como-acelerar-y.html">Windows 10 sin soporte: cómo mantener el PC rápido y seguro</a></li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+  <li>Raphire. (2026). <em>Win11Debloat</em> [Software]. GitHub. <a href="https://github.com/Raphire/Win11Debloat" target="_blank" rel="noopener">https://github.com/Raphire/Win11Debloat</a></li>
+  <li>Raphire. (s.f.-a). <em>Home</em>. Win11Debloat Wiki. GitHub. <a href="https://github.com/Raphire/Win11Debloat/wiki" target="_blank" rel="noopener">https://github.com/Raphire/Win11Debloat/wiki</a></li>
+  <li>Raphire. (s.f.-b). <em>Reverting changes</em>. Win11Debloat Wiki. GitHub. <a href="https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes" target="_blank" rel="noopener">https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes</a></li>
+  <li>Raphire. (s.f.-c). <em>Default settings</em>. Win11Debloat Wiki. GitHub. <a href="https://github.com/Raphire/Win11Debloat/wiki/Default-Settings" target="_blank" rel="noopener">https://github.com/Raphire/Win11Debloat/wiki/Default-Settings</a></li>
+</ul>
+
+<h2>Descarga oficial</h2>
+
+<div class="dl-box" data-repo="Raphire/Win11Debloat" data-assets="Windows::Script (ZIP)|win11debloat.zip" style="background:#fff8f0;border:2px solid #7a3300;border-radius:12px;margin:22px 0;padding:18px;text-align:center"><a class="dl-btn" href="https://github.com/Raphire/Win11Debloat/releases/latest" rel="noopener" target="_blank" style="background:#1b5e20;border-bottom:4px solid #0d3b11;border-radius:10px;color:#fff;display:inline-block;font-size:20px;font-weight:700;padding:14px 34px;text-decoration:none">⬇ Descargar Win11Debloat</a><div class="dl-meta" style="color:#333;font-size:14px;margin-top:10px">Gratis · MIT · Windows 11 y Windows 10 · Enlace oficial</div></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Win11Debloat",
+      "operatingSystem": "Windows 11, Windows 10",
+      "applicationCategory": "UtilitiesApplication",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://github.com/Raphire/Win11Debloat",
+      "downloadUrl": "https://github.com/Raphire/Win11Debloat/releases/latest",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Win11Debloat es gratis y seguro?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Es gratuito y de código abierto con licencia MIT, de modo que cualquiera puede revisar el código en GitHub. El autor advierte que se usa bajo responsabilidad propia, por lo que se recomienda crear un punto de restauración antes." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Funciona en Windows 10?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. La wiki indica que funciona en Windows 10 y en Windows 11, aunque algunas opciones dependen de la versión del sistema." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se pueden deshacer los cambios?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. La mayoría se revierte ejecutando de nuevo el script o restaurando la copia del registro que crea, y casi todas las apps se reinstalan desde la Microsoft Store." }
+        }
+      ]
+    }
+  ]
+}
+</script>
